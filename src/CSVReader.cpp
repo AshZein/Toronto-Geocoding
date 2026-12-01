@@ -21,7 +21,12 @@ CSVReader::CSVReader(const std::string& filename, char delimiter)
     file.close();
     file_.open(filename_);
 }
-
+/* 
+ * Reads a chunk of data from the CSV file.
+ * Returns a vector of vectors of strings, where each inner vector represents a row in the CSV file.
+ * Each item in the inner vector represents a cell in that row.
+ * Example [["column1_row1", "column2_row1"], ["column1_row2", "column2_row2"]]
+*/
 std::vector<std::vector<std::string>> CSVReader::readChunk(){
     std::lock_guard<std::mutex> lock(mutex_);
     std::vector<std::vector<std::string>> chunk;
