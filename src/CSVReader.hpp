@@ -4,12 +4,14 @@ struct csv_chunk {
     std::vector<std::vector<std::string>> data;
     int start_row;
     int end_row;
+    int chunk_id;
 };
 
 class CSVReader {
     private:
         size_t chunk_size_;
         int current_line_;
+        int chunk_id_;
         char delimiter_;
         std::string filename_;
         std::ifstream file_;

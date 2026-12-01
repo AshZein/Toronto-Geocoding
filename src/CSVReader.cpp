@@ -6,7 +6,7 @@
 #include <sstream>
 
 CSVReader::CSVReader(const std::string& filename, char delimiter)
-    : filename_(filename), delimiter_(delimiter), current_line_(0), line_count_(0) {
+    : filename_(filename), delimiter_(delimiter), current_line_(0), line_count_(0), chunk_size_(1000), chunk_id_(0) {
     // Constructor implementation
     std::ifstream file(filename_);
     if (!file.is_open()) {
@@ -56,5 +56,6 @@ CSVReader::csv_chunk CSVReader::readChunk(){
     } 
     chunk.start_row = current_line_ - chunk_data->size();
     chunk.end_row = current_line_ - 1;
+    chunk.chunk_id = chunk_id_++;
     return chunk;
 }
