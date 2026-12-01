@@ -1,5 +1,11 @@
 #pragma once
 
+struct csv_chunk {
+    std::vector<std::vector<std::string>> data;
+    int start_row;
+    int end_row;
+};
+
 class CSVReader {
     private:
         size_t chunk_size_;

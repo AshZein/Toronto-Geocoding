@@ -27,9 +27,11 @@ CSVReader::CSVReader(const std::string& filename, char delimiter)
  * Each item in the inner vector represents a cell in that row.
  * Example [["column1_row1", "column2_row1"], ["column1_row2", "column2_row2"]]
 */
-std::vector<std::vector<std::string>> CSVReader::readChunk(){
+CSVReader::csv_chunk CSVReader::readChunk(){
     std::lock_guard<std::mutex> lock(mutex_);
-    std::vector<std::vector<std::string>> chunk;
+
+    CSVReader::csv_chunk chunk;
+    std::vector<std::vector<std::string>>* chunk_data = &chunk.data;
 
     std::ifstream file(filename_);
     if (!file.is_open()) {
@@ -37,7 +39,7 @@ std::vector<std::vector<std::string>> CSVReader::readChunk(){
         return chunk;
     }
 
-    while (current_line_ < line_count_ && chunk.size() < chunk_size_) {
+    while (current_line_ < line_count_ && chunk_data->size() < chunk_size_) {
         std::string line;
         if (!std::getline(file, line)) {
             break; // End of file or error
@@ -49,9 +51,10 @@ std::vector<std::vector<std::string>> CSVReader::readChunk(){
         while (std::getline(lineStream, cell, delimiter_)) {
             row.push_back(cell);
         }
-        chunk.push_back(row);
+        chunk_data->push_back(row);
         current_line_++;
     } 
-    
+    chunk.start_row = current_line_ - chunk_data->size();
+    chunk.end_row = current_line_ - 1;
     return chunk;
 }
