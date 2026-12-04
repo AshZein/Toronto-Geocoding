@@ -1,3 +1,15 @@
+struct geocode_worker{
+    int thread_id;
+    GeocodingEngine* engine;
+    CSVReader* reader;
+    CSVWriter* writer;
+}
+
+struct csv_writer_worker{
+    int thread_id;
+    CSVWriter* writer;
+}
+
 struct worker_task {
     std::vector<std::vector<std::string>> data;
     int start_row;
