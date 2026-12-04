@@ -6,3 +6,4 @@ struct worker_task {
 };
 
 void* geocode_address_worker(void* arg);
+void* csv_writer_worker(void* arg);
