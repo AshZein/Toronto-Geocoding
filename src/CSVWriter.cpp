@@ -10,7 +10,7 @@ CSVWriter::CSVWriter(const std::string& filename, char delimiter)
     // Constructor implementation
 }
 
-CSVWriter::queueChunk (const std::vector<CSVWriter::csv_wrtite_chunk>& chunk) {
+void CSVWriter::queueChunk (const CSVWriter::csv_wrtite_chunk& chunk) {
     std::lock_guard<std::mutex> lock(mutex_);
     if (chunk_write_queue_.size() >= max_queue_size_) {
         continue; // Skip adding the chunk if the queue is full
