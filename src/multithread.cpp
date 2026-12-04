@@ -1,4 +1,6 @@
 #include <iostream>
+#include "CSVReader.hpp"
+#include "CSVWriter.hpp"
 #include "GeocodingEngine.hpp"
 #include "geocode_point.hpp"
 #include "parse_address.hpp"
