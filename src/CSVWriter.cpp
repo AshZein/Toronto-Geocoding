@@ -18,6 +18,17 @@ void CSVWriter::queueChunk (const CSVWriter::csv_wrtite_chunk& chunk) {
    chunk_write_queue_[chunk.chunk_id] =  chunk;
 }
 
+CSVWriter::csv_write_chunk CSVWriter::dequeueChunk() {
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (chunk_write_queue_[current_chunk_id_].data.empty()) {
+        return CSVWriter::csv_write_chunk(); // Return an empty chunk if the queue is empty
+    }
+    CSVWriter::csv_write_chunk chunk = chunk_write_queue_[current_chunk_id_];
+    chunk_write_queue_.erase(current_chunk_id_); // Remove the chunk from the queue
+    current_chunk_id_++;
+    return chunk;
+}
+
 void writeChunk(const std::vector<std::vector<std::string>>& data, int start_row, int end_row, int chunk_id){
     std::lock_guard<std::mutex> lock(mutex_);
     // Implementation for writing a chunk
