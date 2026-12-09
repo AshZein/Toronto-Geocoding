@@ -1,3 +1,6 @@
+#pragma once
+
+#include "GeocodingEngine.hpp"
 #include "CSVReader.hpp"
 #include "CSVWriter.hpp"
 
@@ -8,7 +11,7 @@ struct geocode_worker{
     CSVWriter* writer;
 };
 
-struct csv_writer_worker{
+struct csv_writer_info{
     int thread_id;
     CSVWriter* writer;
 };
