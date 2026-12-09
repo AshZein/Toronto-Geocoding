@@ -1,6 +1,7 @@
 
 #pragma once
 #include <map>
+#include <condition_variable>
 #include <mutex>
 #include <string>
 #include <vector>
@@ -19,13 +20,16 @@ class CSVWriter {
         CSVWriter(const std::string& filename, char delimiter = ',');
         void queueChunk(const csv_write_chunk& chunk);
         csv_write_chunk dequeueChunk();
+        void markDone();
         void writeChunk(const std::vector<std::vector<std::string>>& data, int start_row, int end_row, int chunk_id);
     private:
         std::string filename_;
         char delimiter_;
         std::mutex mutex_;
+        std::condition_variable queue_condition_;
         int current_chunk_id_;
         int max_queue_size_;
+        bool producers_done_ = false;
         std::map<int, CSVWriter::csv_write_chunk> chunk_write_queue_; // Map to hold file streams for each chunk
    
 };

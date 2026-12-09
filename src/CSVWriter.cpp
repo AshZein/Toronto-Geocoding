@@ -8,15 +8,22 @@ CSVWriter::CSVWriter(const std::string& filename, char delimiter)
 }
 
 void CSVWriter::queueChunk(const csv_write_chunk& chunk) {
-    std::lock_guard<std::mutex> lock(mutex_);
-    if (chunk_write_queue_.size() >= max_queue_size_) {
-        return;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+    // if (chunk_write_queue_.size() >= max_queue_size_) {
+    //     return;
+    // }
+        chunk_write_queue_[chunk.chunk_id] = chunk;
     }
-    chunk_write_queue_[chunk.chunk_id] = chunk;
+    queue_condition_.notify_one();
 }
 
 CSVWriter::csv_write_chunk CSVWriter::dequeueChunk() {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::unique_lock<std::mutex> lock(mutex_);
+    queue_condition_.wait(lock, [this] {
+        return chunk_write_queue_.contains(current_chunk_id_) || producers_done_;
+    });
+
     auto it = chunk_write_queue_.find(current_chunk_id_);
     if (it == chunk_write_queue_.end()) {
         return csv_write_chunk();
@@ -27,9 +34,16 @@ CSVWriter::csv_write_chunk CSVWriter::dequeueChunk() {
     return chunk;
 }
 
+void CSVWriter::markDone() {
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        producers_done_ = true;
+    }
+    queue_condition_.notify_all();
+}
+
 void CSVWriter::writeChunk(const std::vector<std::vector<std::string>>& data,
                            int start_row, int end_row, int chunk_id) {
-    std::lock_guard<std::mutex> lock(mutex_);
     // Implementation for writing a chunk
     std::ofstream file(filename_, std::ios::app); // Open in append mode
     if (!file.is_open()) {
@@ -46,6 +60,7 @@ void CSVWriter::writeChunk(const std::vector<std::vector<std::string>>& data,
         }
         file << '\n';
     }
+    std::cout << "Written chunk " << chunk_id << " (rows " << start_row << " to " << end_row << ") to file.\n";
     file.close();
 }
 
