@@ -32,6 +32,18 @@ int main(int argc, char* argv[]) {
         }
     }
 
+    // Check if input file exists
+    if (!fs::exists(argv[1])) {
+        std::cerr << "Input file does not exist: " << argv[1] << std::endl;
+        return 1;
+    }
+
+    // Check if output file already exists
+    if (fs::exists(argv[2])) {
+        std::cerr << "Output file already exists: " << argv[2] << std::endl;
+        return 1;
+    }
+
     using clock = std::chrono::steady_clock;
     using ms_double = std::chrono::duration<double, std::milli>;
 
