@@ -225,7 +225,7 @@ std::pair<double, double> geocode_address(const std::string& address, const Geoc
     Centreline matched_centreline = find_centre_line(centrelines, target_number);
 
     if (matched_centreline.centreline_id == -1) {
-        std::cout << "No matching centreline found for the given address.\n";
+        //std::cout << "No matching centreline found for the given address.\n";
         return {0.0, 0.0};
     }
 
