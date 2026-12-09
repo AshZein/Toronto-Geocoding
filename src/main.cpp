@@ -6,12 +6,32 @@
 #include <iomanip>
 #include <iostream>
 #include <pthread.h>
+#include <filesystem>
+
+namespace fs = std::filesystem;
 
 namespace {
-constexpr int NumWorkers = 1;
+int NumWorkers = 1;
+
+void print_usage(const char* prog) {
+    std::cerr << "Usage: " << prog
+              << " <input_csv> <output_csv> [num_workers]\n";
+} // namespace
 }
 
-int main() {
+int main(int argc, char* argv[]) {
+    if (argc < 3) {
+        print_usage(argv[0]);
+        return 1;
+    }
+
+    if (argc >= 4) {
+        int num_workers = std::stoi(argv[3]);
+        if (num_workers > 0) {
+            NumWorkers = num_workers;
+        }
+    }
+
     using clock = std::chrono::steady_clock;
     using ms_double = std::chrono::duration<double, std::milli>;
 
@@ -21,8 +41,10 @@ int main() {
         return 1;
     }
 
-    CSVReader reader("data/parking_ticket_example/clean_untouched/Parking_Tags_Data_2008_clean_utf8.csv");
-    CSVWriter writer("data/parking_ticket_example/Parking_Tags_Data_2008_geocoded_DONE.csv");
+    // CSVReader reader("data/parking_ticket_example/clean_untouched/Parking_Tags_Data_2008_clean_utf8.csv");
+    // CSVWriter writer("data/parking_ticket_example/Parking_Tags_Data_2008_geocoded_DONE.csv");
+    CSVReader reader(argv[1]);
+    CSVWriter writer(argv[2]);
 
     const auto Start = clock::now();
 
