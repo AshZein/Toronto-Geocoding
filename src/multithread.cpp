@@ -20,8 +20,14 @@ void* geocode_address_worker(void* arg) {
         }
         CSVWriter::csv_wrtite_chunk write_chunk;
         for (const auto& row : chunk.data) {
-            std::string address = row[0]; // Assuming the address is in the first column
-            std::pair<double, double> geocoded_address = geocode_address(address, *engine); // Geocode the address
+            std::string address = row[worker->primary_key_column_index]; // Assuming the address is in the first column
+            std::pair<double, double> geocoded_address;
+            if (worker->secondary_key_column_index == -1) {
+                geocoded_address = geocode_address(address, *engine); // Geocode the address
+            }else{
+                geocoded_address = geocode_address(address, *engine); // place holder for when dual address geocoding is implemented
+            }
+
             std::vector<std::string> new_row = row; // Copy original row
             new_row.push_back(std::to_string(geocoded_address.first) + "," + std::to_string(geocoded_address.second)); // Append geocoded address
             write_chunk.data.push_back(new_row);

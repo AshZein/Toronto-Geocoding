@@ -9,6 +9,8 @@ struct geocode_worker{
     GeocodingEngine* engine;
     CSVReader* reader;
     CSVWriter* writer;
+    int primary_key_column_index = 0; // Default to the first column
+    int secondary_key_column_index = -1; // Default to -1 (not used)
 };
 
 struct csv_writer_info{
