@@ -13,9 +13,9 @@ class CSVWriter {
         std::mutex mutex_;
         int current_chunk_id_;
         int max_queue_size_;
-        std::map<int, CSVWriter::csv_wrtite_chunk> chunk_write_queue_; // Map to hold file streams for each chunk
+        std::map<int, CSVWriter::csv_write_chunk> chunk_write_queue_; // Map to hold file streams for each chunk
     public:
-        struct csv_wrtite_chunk {
+        struct csv_write_chunk {
             std::vector<std::vector<std::string>> data;
             int start_row;
             int end_row;
