@@ -2,8 +2,9 @@
 #include <iostream>
 
 
-CSVWriter::CSVWriter(const std::string& filename, char delimiter)
-    : filename_(filename), delimiter_(delimiter), current_chunk_id_(0), max_queue_size_(10) {
+
+CSVWriter::CSVWriter(const std::string& filename, char delimiter, std::ios::openmode mode)
+    : filename_(filename), delimiter_(delimiter), mode(mode), current_chunk_id_(0), max_queue_size_(10) {
     // Constructor implementation
 }
 
@@ -45,7 +46,7 @@ void CSVWriter::markDone() {
 void CSVWriter::writeChunk(const std::vector<std::vector<std::string>>& data,
                            int start_row, int end_row, int chunk_id) {
     // Implementation for writing a chunk
-    std::ofstream file(filename_, std::ios::app); // Open in append mode
+    std::ofstream file(filename_, mode);
     if (!file.is_open()) {
         std::cerr << "Error opening file: " << filename_ << std::endl;
         return;
