@@ -60,7 +60,6 @@ void CSVWriter::writeChunk(const std::vector<std::vector<std::string>>& data,
         }
         file << '\n';
     }
-    std::cout << "Written chunk " << chunk_id << " (rows " << start_row << " to " << end_row << ") to file.\n";
     file.close();
 }
 

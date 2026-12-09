@@ -29,8 +29,7 @@ void* geocode_address_worker(void* arg) {
         write_chunk.start_row = chunk.start_row;
         write_chunk.end_row = chunk.end_row;
         write_chunk.chunk_id = chunk.chunk_id;
-        // std::cout << "Thread " << worker->thread_id << " processed chunk " << chunk.chunk_id
-        //           << " (rows " << chunk.start_row << " to " << chunk.end_row << ").\n";
+     
         writer->queueChunk(write_chunk);
     }
     return nullptr;

@@ -83,14 +83,6 @@ std::vector<Centreline> GeocodingEngine::findStreetSegments(const std::string& r
 
         size_t numPoints = endCoord - startCoord;
 
-        // std::cout << "\n--- Match #" << (matchIdx + 1) << " (SoA index: " << segIdx << ") ---\n"
-        //           << "  CENTRELINE_ID : " << cid << "\n"
-        //           << "  STREET_NAME   : " << name << "\n"
-        //           << "  LEFT  Range   : [" << loL << " .. " << hiL << "]\n"
-        //           << "  RIGHT Range   : [" << loR << " .. " << hiR << "]\n"
-        //           << "  Coord Slice   : offset [" << startCoord << " .. " << endCoord
-        //           << ") (" << numPoints << " vertices)\n";
-
         Centreline entry;
         entry.centreline_id = cid;
         entry.street_name   = name;
@@ -105,8 +97,6 @@ std::vector<Centreline> GeocodingEngine::findStreetSegments(const std::string& r
             double lon = net_.coords_lon[v];
             double lat = (v < net_.coords_lat.size()) ? net_.coords_lat[v] : 0.0;
             entry.coordinates.emplace_back(lon, lat);
-            // std::cout << "    v[" << v << "] (local " << (v - startCoord) << "): "
-            //           << "lon=" << lon << ", lat=" << lat << "\n";
         }
 
         results.push_back(std::move(entry));
