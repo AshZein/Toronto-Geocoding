@@ -5,6 +5,12 @@
 #include <fstream>
 #include <sstream>
 
+inline void strip_line_endings(std::string& line) {
+    while (!line.empty() && (line.back() == '\n' || line.back() == '\r')) {
+        line.pop_back();
+    }
+}
+
 CSVReader::CSVReader(const std::string& filename, char delimiter)
     : filename_(filename), delimiter_(delimiter), current_line_(0), line_count_(0), chunk_size_(1000), chunk_id_(0) {
     // Constructor implementation
@@ -66,6 +72,8 @@ CSVReader::csv_chunk CSVReader::readChunk(){
         if (!std::getline(file, line)) {
             break; // End of file or error
         }
+
+        strip_line_endings(line);
 
         std::vector<std::string> row;
         std::string cell;
