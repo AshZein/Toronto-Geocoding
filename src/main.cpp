@@ -8,7 +8,7 @@
 #include <pthread.h>
 
 namespace {
-constexpr int NumWorkers = 4;
+constexpr int NumWorkers = 1;
 }
 
 int main() {
