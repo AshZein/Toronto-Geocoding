@@ -21,6 +21,28 @@ CSVReader::CSVReader(const std::string& filename, char delimiter)
     file.close();
     file_.open(filename_);
 }
+
+std::vector<std::vector<std::string>> CSVReader::readAll() {
+    std::lock_guard<std::mutex> lock(mutex_);
+    std::vector<std::vector<std::string>> rows;
+    std::ifstream file(filename_);
+    if (!file.is_open()) {
+        std::cerr << "Error opening file: " << filename_ << std::endl;
+        return rows;
+    }
+
+    std::string line;
+    while (std::getline(file, line)) {
+        std::vector<std::string> row;
+        std::istringstream line_stream(line);
+        std::string cell;
+        while (std::getline(line_stream, cell, delimiter_)) {
+            row.push_back(cell);
+        }
+        rows.push_back(std::move(row));
+    }
+    return rows;
+}
 /* 
  * Reads a chunk of data from the CSV file.
  * Returns a vector of vectors of strings, where each inner vector represents a row in the CSV file.

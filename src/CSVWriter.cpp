@@ -7,26 +7,28 @@ CSVWriter::CSVWriter(const std::string& filename, char delimiter)
     // Constructor implementation
 }
 
-void CSVWriter::queueChunk (const CSVWriter::csv_wrtite_chunk& chunk) {
+void CSVWriter::queueChunk(const csv_write_chunk& chunk) {
     std::lock_guard<std::mutex> lock(mutex_);
     if (chunk_write_queue_.size() >= max_queue_size_) {
-        continue; // Skip adding the chunk if the queue is full
+        return;
     }
-   chunk_write_queue_[chunk.chunk_id] =  chunk;
+    chunk_write_queue_[chunk.chunk_id] = chunk;
 }
 
 CSVWriter::csv_write_chunk CSVWriter::dequeueChunk() {
     std::lock_guard<std::mutex> lock(mutex_);
-    if (chunk_write_queue_[current_chunk_id_].data.empty()) {
-        return CSVWriter::csv_write_chunk(); // Return an empty chunk if the queue is empty
+    auto it = chunk_write_queue_.find(current_chunk_id_);
+    if (it == chunk_write_queue_.end()) {
+        return csv_write_chunk();
     }
-    CSVWriter::csv_write_chunk chunk = chunk_write_queue_[current_chunk_id_];
-    chunk_write_queue_.erase(current_chunk_id_); // Remove the chunk from the queue
+    csv_write_chunk chunk = it->second;
+    chunk_write_queue_.erase(it);
     current_chunk_id_++;
     return chunk;
 }
 
-void writeChunk(const std::vector<std::vector<std::string>>& data, int start_row, int end_row, int chunk_id){
+void CSVWriter::writeChunk(const std::vector<std::vector<std::string>>& data,
+                           int start_row, int end_row, int chunk_id) {
     std::lock_guard<std::mutex> lock(mutex_);
     // Implementation for writing a chunk
     std::ofstream file(filename_, std::ios::app); // Open in append mode
