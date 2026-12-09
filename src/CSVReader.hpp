@@ -1,13 +1,19 @@
 #pragma once
-
-struct csv_chunk {
-    std::vector<std::vector<std::string>> data;
-    int start_row;
-    int end_row;
-    int chunk_id;
-};
+#include <cstddef>
+#include <fstream>
+#include <mutex>
+#include <string>
+#include <vector>
 
 class CSVReader {
+    public:
+        struct csv_chunk {
+            std::vector<std::vector<std::string>> data;
+            int start_row = 0;
+            int end_row = -1;
+            int chunk_id = 0;
+        };
+
     private:
         size_t chunk_size_;
         int current_line_;

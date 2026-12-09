@@ -1,6 +1,5 @@
 #include <iostream>
-#include "CSVReader.hpp"
-#include "CSVWriter.hpp"
+
 #include "GeocodingEngine.hpp"
 #include "geocode_point.hpp"
 #include "parse_address.hpp"
@@ -33,6 +32,16 @@ void* geocode_address_worker(void* arg) {
 }
 
 void* csv_writer_worker(void* arg) {
-    return nullptr; // Placeholder for the actual implementation
+    csv_writer_worker* worker = static_cast<csv_writer_worker*>(arg);
+    CSVWriter* writer = worker->writer;
+
+    while (true) {
+        CSVWriter::csv_wrtite_chunk write_chunk = writer->dequeueChunk();
+        if (write_chunk.data.empty()) {
+            break; // No more data to write
+        }
+        writer->writeChunk(write_chunk.data, write_chunk.start_row, write_chunk.end_row, write_chunk.chunk_id);
+    }
+    return nullptr;    
 }
 

@@ -1,5 +1,6 @@
 #include "GeocodingEngine.hpp"
 #include "geocode_point.hpp"
+#include "multithread.hpp"
 
 #include <chrono>
 #include <fstream>

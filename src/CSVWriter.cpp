@@ -1,9 +1,6 @@
 #include "CSVWriter.hpp"
 #include <iostream>
-#include <vector>
-#include <mutex>
-#include <fstream>
-#include <sstream>
+
 
 CSVWriter::CSVWriter(const std::string& filename, char delimiter)
     : filename_(filename), delimiter_(delimiter), current_chunk_id_(0), max_queue_size_(10) {
