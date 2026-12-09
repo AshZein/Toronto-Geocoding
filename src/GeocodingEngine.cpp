@@ -38,7 +38,7 @@ std::vector<Centreline> GeocodingEngine::findStreetSegments(const std::string& r
 
     auto it = street_index_.find(query);
     if (it == street_index_.end()) {
-        std::cout << "Street not found: " << query << "\n";
+        //std::cout << "Street not found: " << query << "\n";
         return results;
     }
 
@@ -52,7 +52,7 @@ std::vector<Centreline> GeocodingEngine::findStreetSegments(const std::string& r
         int segIdx = segmentIndices[matchIdx];
 
         if (segIdx < 0 || static_cast<size_t>(segIdx) >= net_.centreline_ids.size()) {
-            std::cout << "  [" << matchIdx << "] Invalid SoA index: " << segIdx << "\n";
+            //std::cout << "  [" << matchIdx << "] Invalid SoA index: " << segIdx << "\n";
             continue;
         }
 
