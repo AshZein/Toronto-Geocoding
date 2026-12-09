@@ -8,7 +8,7 @@
 #include <pthread.h>
 
 namespace {
-constexpr int kNumWorkers = 4;
+constexpr int NumWorkers = 4;
 }
 
 int main() {
@@ -28,14 +28,14 @@ int main() {
 
     csv_writer_info writerData{};
     writerData.writer = &writer;
-    writerData.thread_id = kNumWorkers;
+    writerData.thread_id = NumWorkers;
 
 
 
-    geocode_worker threadData[kNumWorkers]{};
-    pthread_t threads[kNumWorkers]{};
+    geocode_worker threadData[NumWorkers]{};
+    pthread_t threads[NumWorkers]{};
     int created = 0;
-    for (; created < kNumWorkers; ++created) {
+    for (; created < NumWorkers; ++created) {
         threadData[created].engine = &engine;
         threadData[created].reader = &reader;
         threadData[created].writer = &writer;
@@ -63,5 +63,5 @@ int main() {
     std::cout << "Total pipeline time (read + geocode + write): "
               << std::fixed << std::setprecision(4) << Ms << " ms\n";
 
-    return (created == kNumWorkers) ? 0 : 1;
+    return (created == NumWorkers) ? 0 : 1;
 }
