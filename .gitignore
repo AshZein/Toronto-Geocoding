@@ -71,3 +71,4 @@ Testing/
 data/
 notes.txt
 .vscode/
+.DS_Store
