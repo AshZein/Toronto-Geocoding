@@ -64,3 +64,20 @@ void CSVWriter::writeChunk(const std::vector<std::vector<std::string>>& data,
     file.close();
 }
 
+void CSVWriter::writeLine(const std::vector<std::string>& line) {
+    std::ofstream file(filename_, std::ios::app);
+    if (!file.is_open()) {
+        std::cerr << "Error opening file: " << filename_ << std::endl;
+        return;
+    }
+
+    for (size_t i = 0; i < line.size(); ++i) {
+        file << line[i];
+        if (i < line.size() - 1) {
+            file << delimiter_;
+        }
+    }
+    file << '\n';
+    file.close();
+}
+

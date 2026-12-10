@@ -22,6 +22,7 @@ class CSVWriter {
         csv_write_chunk dequeueChunk();
         void markDone();
         void writeChunk(const std::vector<std::vector<std::string>>& data, int start_row, int end_row, int chunk_id);
+        void writeLine(const std::vector<std::string>& line);
     private:
         std::string filename_;
         char delimiter_;
