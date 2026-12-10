@@ -46,7 +46,7 @@ void CSVWriter::markDone() {
 void CSVWriter::writeChunk(const std::vector<std::vector<std::string>>& data,
                            int start_row, int end_row, int chunk_id) {
     // Implementation for writing a chunk
-    std::ofstream file(filename_, mode);
+    std::ofstream file(filename_, std::ios::app);
     if (!file.is_open()) {
         std::cerr << "Error opening file: " << filename_ << std::endl;
         return;
