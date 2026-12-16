@@ -28,5 +28,15 @@ This geocoder works by inerpolation using the existing address to coordinate map
   sudo apt-get update
   sudo apt-get install -y build-essential cmake libgdal-dev
 * **macOS:**
+  ```
   brew install cmake gdal
+  
+Compiling
+```
+    cmake -B build -DCMAKE_BUILD_TYPE=Release
+    cmake --build build -j
+```
+Sanity Check
+```
+./build/geocoder
 
