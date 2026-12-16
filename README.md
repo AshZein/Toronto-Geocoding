@@ -13,3 +13,20 @@ This geocoder relies on two datasets which are provided by the City of Toronto a
     - https://open.toronto.ca/dataset/toronto-centreline-tcl/
 
 This geocoder works by inerpolation using the existing address to coordinate maps provided by the Address Points and Centreline datasets. 
+
+## Building
+
+### Prerequisites
+* A C++20-capable compiler (`g++` or `clang++`)
+* **CMake** (3.16 or newer)
+* **GDAL** development headers and libraries (`GDAL::GDAL`)
+
+### Install Dependencies
+
+* **Ubuntu / Debian:**
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y build-essential cmake libgdal-dev
+* **macOS:**
+  brew install cmake gdal
+
