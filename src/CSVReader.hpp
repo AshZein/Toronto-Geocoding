@@ -28,4 +28,5 @@ class CSVReader {
         CSVReader(const std::string& filename, char delimiter = ',');
         std::vector<std::vector<std::string>> readAll();
         csv_chunk readChunk();
+        std::vector<std::string> readLine();
 };
