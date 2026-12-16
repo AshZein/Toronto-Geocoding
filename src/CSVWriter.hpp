@@ -17,11 +17,11 @@ class CSVWriter {
         };
         using csv_wrtite_chunk = csv_write_chunk;
 
-        CSVWriter(const std::string& filename, char delimiter = ',', std::ios::openmode mode = std::ios::out);
+        CSVWriter(const std::string& filename, char delimiter = ',');
         void queueChunk(const csv_write_chunk& chunk);
         csv_write_chunk dequeueChunk();
         void markDone();
-        void writeChunk(const std::vector<std::vector<std::string>>& data, int start_row, int end_row, int chunk_id);
+        void writeChunk(const std::vector<std::vector<std::string>>& data);
         void writeLine(const std::vector<std::string>& line);
     private:
         std::string filename_;
@@ -29,9 +29,6 @@ class CSVWriter {
         std::mutex mutex_;
         std::condition_variable queue_condition_;
         int current_chunk_id_;
-        int max_queue_size_;
         bool producers_done_ = false;
         std::map<int, CSVWriter::csv_write_chunk> chunk_write_queue_; // Map to hold file streams for each chunk
-        std::ios::openmode mode;
-   
 };

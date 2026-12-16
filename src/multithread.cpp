@@ -50,7 +50,7 @@ void* csv_writer_worker(void* arg) {
         if (write_chunk.data.empty()) {
             break; // No more data to write
         }
-        writer->writeChunk(write_chunk.data, write_chunk.start_row, write_chunk.end_row, write_chunk.chunk_id);
+        writer->writeChunk(write_chunk.data);
     }
     return nullptr;    
 }
