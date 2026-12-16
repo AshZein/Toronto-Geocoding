@@ -31,7 +31,7 @@ This geocoder works by inerpolation using the existing address to coordinate map
   ```
   brew install cmake gdal
   
-Compiling
+### Compiling
 ```
     cmake -B build -DCMAKE_BUILD_TYPE=Release
     cmake --build build -j
@@ -39,4 +39,15 @@ Compiling
 Sanity Check
 ```
 ./build/geocoder
+```
+### Usage
+```
+geocoder <input_csv> <output_csv> <primary_key> [-s <secondary_key>] [-t <num_workers>]
+```
+input_csv: path to the csv to be geocoded
+output_csv: path to destination csv
+primary_key: column header for the column containing the addresses to be geocoded
+secondary_key: supplemental key for alternate forms of geocoding (UNIMPLEMENTED)
+num_workers: number of threads to use for processing the csv
+
 
