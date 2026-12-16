@@ -166,6 +166,14 @@ int main(int argc, char* argv[]) {
 
     const auto start = clock::now();
 
+    // write csv header
+    std::vector<std::string> header = reader.readLine();
+    if (!header.empty()) {
+        header.push_back("longitude");
+        header.push_back("latitude");
+        writer.writeLine(header);
+    }
+
     csv_writer_info writerData{};
     writerData.writer = &writer;
     writerData.thread_id = cfg.num_workers;
