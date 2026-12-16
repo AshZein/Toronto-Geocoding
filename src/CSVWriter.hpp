@@ -23,8 +23,10 @@ class CSVWriter {
         void markDone();
         void writeChunk(const std::vector<std::vector<std::string>>& data);
         void writeLine(const std::vector<std::string>& line);
+        void flush();
     private:
         std::string filename_;
+        std::ofstream file_;
         char delimiter_;
         std::mutex mutex_;
         std::condition_variable queue_condition_;

@@ -6,14 +6,16 @@
 CSVWriter::CSVWriter(const std::string& filename, char delimiter)
     : filename_(filename), delimiter_(delimiter), current_chunk_id_(0) {
     // Constructor implementation
+    file_.open(filename_, std::ios::app);
+    if (!file_.is_open()) {
+        std::cerr << "Error opening file: " << filename_ << std::endl;
+        return;
+    }
 }
 
 void CSVWriter::queueChunk(const csv_write_chunk& chunk) {
     {
         std::lock_guard<std::mutex> lock(mutex_);
-    // if (chunk_write_queue_.size() >= max_queue_size_) {
-    //     return;
-    // }
         chunk_write_queue_[chunk.chunk_id] = chunk;
     }
     queue_condition_.notify_one();
@@ -45,38 +47,35 @@ void CSVWriter::markDone() {
 
 void CSVWriter::writeChunk(const std::vector<std::vector<std::string>>& data) {
     // Implementation for writing a chunk
-    std::ofstream file(filename_, std::ios::app);
-    if (!file.is_open()) {
-        std::cerr << "Error opening file: " << filename_ << std::endl;
-        return;
-    }
-
     for (const auto& row : data) {
         for (size_t i = 0; i < row.size(); ++i) {
-            file << row[i];
+            file_ << row[i];
             if (i < row.size() - 1) {
-                file << delimiter_;
+                file_ << delimiter_;
             }
         }
-        file << '\n';
+        file_ << '\n';
     }
-    file.close();
 }
 
 void CSVWriter::writeLine(const std::vector<std::string>& line) {
-    std::ofstream file(filename_, std::ios::app);
-    if (!file.is_open()) {
-        std::cerr << "Error opening file: " << filename_ << std::endl;
-        return;
-    }
-
     for (size_t i = 0; i < line.size(); ++i) {
-        file << line[i];
+        file_ << line[i];
         if (i < line.size() - 1) {
-            file << delimiter_;
+            file_ << delimiter_;
         }
     }
-    file << '\n';
-    file.close();
+    file_ << '\n';
 }
 
+void CSVWriter::flush() {
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (!file_.is_open()) {
+        std::cerr << "Error: output file stream is not open: " << filename_ << std::endl;
+        return;
+    }
+    file_.flush();
+    if (file_.fail()) {
+        std::cerr << "Error flushing output file: " << filename_ << std::endl;
+    }
+}

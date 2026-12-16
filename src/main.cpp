@@ -211,6 +211,7 @@ int main(int argc, char* argv[]) {
     if (writer_created) {
         pthread_join(writerThread, nullptr);
     }
+    writer.flush();
 
     const auto end = clock::now();
     const double ms = ms_double(end - start).count();
