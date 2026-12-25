@@ -33,9 +33,6 @@ def geocode_csv(
 
     primary_idx = _resolve_col(in_path, primary_key)
     secondary_idx = -1 if secondary_key is None else _resolve_col(in_path, secondary_key)
-    print(f"Geocoding {in_path} -> {out_path} using {num_workers} workers")
-    print(f"Primary key column index: {primary_idx}")
-    print(f"Secondary key column index: {secondary_idx}")
     ok = _geocode_csv(
         str(centreline_path),
         str(address_points_path),
