@@ -72,3 +72,4 @@ data/
 notes.txt
 .vscode/
 .DS_Store
+__pycache__/
