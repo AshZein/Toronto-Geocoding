@@ -21,6 +21,17 @@ This geocoder works by inerpolation using the existing address to coordinate map
 * **CMake** (3.16 or newer)
 * **GDAL** development headers and libraries (`GDAL::GDAL`)
 
+### Data Dependencies
+This program relies on two GeoPackage files from the City of Toronto open data site.
+* Address Points: https://open.toronto.ca/dataset/address-points-municipal-toronto-one-address-repository/
+* Toronto Centreline: https://open.toronto.ca/dataset/toronto-centreline-tcl/
+
+Or you can run the download_data.py script 
+```
+python3 download_data.py
+```
+
+
 ### Install Dependencies
 
 * **Ubuntu / Debian:**
@@ -30,7 +41,6 @@ This geocoder works by inerpolation using the existing address to coordinate map
 * **macOS:**
   ```
   brew install cmake gdal
-  
 ### Compiling
 ```
     cmake -B build -DCMAKE_BUILD_TYPE=Release
@@ -50,4 +60,37 @@ primary_key: column header for the column containing the addresses to be geocode
 secondary_key: supplemental key for alternate forms of geocoding (UNIMPLEMENTED)
 num_workers: number of threads to use for processing the csv
 
+## Python API
+
+The Python package builds the native extension with CMake. Install the package
+from the repository root (this compiles the extension and installs it into the
+active Python environment):
+
+```bash
+python3 -m pip install -e .
+```
+
+This requires Python 3.10 or newer, a C++20 compiler, CMake, and GDAL
+development libraries. The build dependencies, including `pybind11`, are
+installed automatically by pip.
+
+Use `geocode_csv` to geocode an input CSV. `primary_key` can be a column name
+or a zero-based column index:
+
+```python
+from geocoder_py import geocode_csv
+
+geocode_csv(
+    "input.csv",
+    "output.csv",
+    primary_key="ADDRESS",
+    num_workers=4,
+)
+```
+
+By default, the API loads `data/toronto_centreline.gpkg` and
+`data/address_points.gpkg`, relative to the current working directory. Pass
+`centreline_path` and `address_points_path` to use datasets at other locations.
+The function returns the output path and raises `RuntimeError` if geocoding
+fails.
 
