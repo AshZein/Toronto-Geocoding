@@ -22,9 +22,10 @@ This geocoder works by inerpolation using the existing address to coordinate map
 * **GDAL** development headers and libraries (`GDAL::GDAL`)
 
 ### Data Dependencies
-This program relies on two GeoPackage files from the City of Toronto open data site.
+This program relies on two GeoPackage (.gpkg) files from the City of Toronto open data site.
 * Address Points: https://open.toronto.ca/dataset/address-points-municipal-toronto-one-address-repository/
 * Toronto Centreline: https://open.toronto.ca/dataset/toronto-centreline-tcl/
+The two .gpkg files must be placed in a folder in the root directory called data
 
 Or you can run the download_data.py script 
 ```
