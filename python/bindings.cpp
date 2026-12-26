@@ -1,9 +1,12 @@
+#include "GeocodingEngine.hpp"
+#include "geocode_point.hpp"
 #include "pipeline.hpp"
 
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
 
 #include <string>
+#include <utility>
 
 namespace py = pybind11;
 
@@ -30,10 +33,34 @@ bool geocode_csv_py(
     return run_geocoding_pipeline(opts);
 }
 
+std::pair<double, double> geocode_point_py(
+    GeocodingEngine& engine,
+    const std::string& address) {
+    py::gil_scoped_release release;
+    return geocode_address(address, engine);
+}
+
 } // namespace
 
 PYBIND11_MODULE(_core, m) {
     m.doc() = "Python bindings for geocoder_core";
+
+    py::class_<GeocodingEngine>(m, "GeocoderEngine")
+        .def(py::init<>())
+        .def(
+            "initialize",
+            [](GeocodingEngine& self,
+               const std::string& centreline_path,
+               const std::string& address_points_path) {
+                py::gil_scoped_release release;
+                return self.initialize(centreline_path, address_points_path);
+            },
+            py::arg("centreline_path"),
+            py::arg("address_points_path"))
+        .def(
+            "geocode_point",
+            &geocode_point_py,
+            py::arg("address"));
 
     m.def(
         "geocode_csv",
