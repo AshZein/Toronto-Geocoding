@@ -88,7 +88,34 @@ geocode_csv(
     num_workers=4,
 )
 ```
+### Single-Point Geocoding (`Geocoder`)
 
+Use `Geocoder` when you want to keep a `GeocodingEngine` instance initialized in memory and look up individual addresses without reloading the GeoPackage datasets on every call:
+
+```python
+from geocoder_py import Geocoder
+
+geocoder = Geocoder(
+    centreline_path="data/toronto_centreline.gpkg",
+    address_points_path="data/address_points.gpkg",
+)
+
+lon, lat = geocoder.geocode_point("298 RICHMOND ST W")
+print(f"{lon:.6f}, {lat:.6f}")
+```
+Batching calls. Using geocode_csv for larger datasets is much faster, by taking advantage of multiple threads and data streams.
+```python
+from geocoder_py import Geocoder
+
+addresses = [
+    "298 RICHMOND ST W",
+    "208 ADELAIDE ST W",
+    "2460 WESTON RD",
+]
+
+geocoder = Geocoder()
+coords = [geocoder.geocode_point(addr) for addr in addresses]
+```
 By default, the API loads `data/toronto_centreline.gpkg` and
 `data/address_points.gpkg`, relative to the current working directory. Pass
 `centreline_path` and `address_points_path` to use datasets at other locations.
